@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Queen - Shadmeen Adil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background: #fff0f3; overflow-x: hidden; touch-action: manipulation; }
+        .romantic { font-family: 'Dancing Script', cursive; }
+        
+        /* Animation for cards */
+        .day-card { display: none; opacity: 0; transform: translateY(20px); transition: all 0.5s ease; }
+        .day-card.active { display: flex; flex-direction: column; align-items: center; opacity: 1; transform: translateY(0); }
+        
+        /* Floating hearts effect */
+        .heart { position: fixed; color: #ff4d6d; pointer-events: none; z-index: -1; animation: float 4s linear infinite; }
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        /* Smart No Button escape */
+        #no-btn { 
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            position: absolute;
+            z-index: 50;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 50px rgba(255, 77, 109, 0.2);
+        }
+
+        /* Hide scrollbar for nav */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-6 px-4">
+
+    <div id="heart-container"></div>
+
+    <div class="text-center mb-6">
+        <h1 class="text-5xl md:text-6xl text-red-600 romantic font-bold drop-shadow-sm">Shadmeen Adil</h1>
+        <p class="text-pink-500 font-semibold tracking-tighter mt-1">Hamesha Ke Liye Sirf Aapka - Adil</p>
+    </div>
+
+    <div class="flex overflow-x-auto w-full max-w-xl px-2 gap-3 mb-8 no-scrollbar">
+        <button onclick="showDay('rose')" class="flex-shrink-0 bg-white text-red-500 px-4 py-2 rounded-2xl font-bold shadow-sm border border-red-100">🌹 Rose</button>
+        <button onclick="showDay('propose')" class="flex-shrink-0 bg-white text-red-500 px-4 py-2 rounded-2xl font-bold shadow-sm border border-red-100">💍 Propose</button>
+        <button onclick="showDay('chocolate')" class="flex-shrink-0 bg-white text-red-500 px-4 py-2 rounded-2xl font-bold shadow-sm border border-red-100">🍫 Choco</button>
+        <button onclick="showDay('teddy')" class="flex-shrink-0 bg-white text-red-500 px-4 py-2 rounded-2xl font-bold shadow-sm border border-red-100">🧸 Teddy</button>
+        <button onclick="showDay('promise')" class="flex-shrink-0 bg-white text-red-500 px-4 py-2 rounded-2xl font-bold shadow-sm border border-red-100">🤝 Promise</button>
+        <button onclick="showDay('hug')" class="flex-shrink-0 bg-white text-red-500 px-4 py-2 rounded-2xl font-bold shadow-sm border border-red-100">🫂 Hug</button>
+        <button onclick="showDay('kiss')" class="flex-shrink-0 bg-red-500 text-white px-6 py-2 rounded-2xl font-bold shadow-md">💋 Kiss</button>
+        <button onclick="showDay('valentine')" class="flex-shrink-0 bg-red-700 text-white px-6 py-2 rounded-2xl font-bold shadow-md">💝 14 Feb</button>
+    </div>
+
+    <main class="w-full max-w-md relative">
+        <div class="glass rounded-[45px] p-8 md:p-12 text-center border-b-8 border-red-500 min-h-[450px] flex items-center justify-center relative overflow-hidden">
+            
+            <div id="rose" class="day-card active">
+                <span class="text-8xl mb-6">🌹</span>
+                <h2 class="text-3xl font-bold text-red-500 romantic">Happy Rose Day</h2>
+                <p class="mt-4 text-gray-700 italic">Gulab sirf phool nahi, ek ehsaas hai,Shadmeen, tum ho toh har din Rose Day hai 🌹.</p>
+            </div>
+
+            <div id="propose" class="day-card">
+                <span class="text-8xl mb-6">💍</span>
+                <h2 class="text-3xl font-bold text-pink-500 romantic">Propose Day</h2>
+                <p class="mt-4 text-gray-700">Wada karo namaz padogi jannat me saath chlenge ❤️</p>
+            </div>
+
+            <div id="chocolate" class="day-card">
+                <span class="text-8xl mb-6">🍫</span>
+                <h2 class="text-3xl font-bold text-amber-800 romantic">Chocolate Day</h2>
+                <p class="mt-4 text-gray-700 italic">Duniya ki sabse meethi chocolate bhi aapki smile ke samne pheeki hai.</p>
+            </div>
+
+            <div id="teddy" class="day-card">
+                <span class="text-8xl mb-6">🧸</span>
+                <h2 class="text-3xl font-bold text-yellow-600 romantic">Teddy Day</h2>
+                <p class="mt-4 text-gray-700">Main aapka personal teddy bear hoon Shadmeen, jab dil kare gale lag jaya karo!</p>
+            </div>
+
+            <div id="promise" class="day-card">
+                <span class="text-8xl mb-6">🤝</span>
+                <h2 class="text-3xl font-bold text-blue-500 romantic">Promise Day</h2>
+                <p class="mt-4 text-gray-700 italic">Waada hai Shadmeen, Adil har mod par aapka hath tham kar khada rahega.</p>
+            </div>
+
+            <div id="hug" class="day-card">
+                <span class="text-8xl mb-6">🫂</span>
+                <h2 class="text-3xl font-bold text-green-600 romantic">Hug Day</h2>
+                <p class="mt-4 text-gray-700">Aapke gale lag kar hi mujhe duniya ka sabse zyada sukoon milta hai.</p>
+            </div>
+
+            <div id="kiss" class="day-card w-full">
+                <span class="text-8xl mb-4">💋</span>
+                <h2 class="text-3xl font-bold text-red-500 romantic">Kiss Day</h2>
+                <p class="text-2xl font-bold text-gray-800 mt-4 mb-10">Kiss me yess?</p>
+                
+                <div id="move-area" class="w-full h-40 relative border-2 border-dashed border-pink-50 rounded-3xl">
+                    <button onclick="celebrate()" 
+                            class="bg-green-500 text-white px-10 py-4 rounded-2xl font-bold text-xl shadow-xl absolute left-2 top-1/2 -translate-y-1/2 z-10 transition-transform active:scale-90">
+                        YES
+                    </button>
+                    
+                    <button id="no-btn" 
+                            onmouseover="moveNo()" 
+                            ontouchstart="moveNo()"
+                            class="bg-red-500 text-white px-10 py-4 rounded-2xl font-bold text-xl shadow-xl absolute right-2 top-1/2 -translate-y-1/2">
+                        NO
+                    </button>
+                </div>
+            </div>
+
+            <div id="valentine" class="day-card">
+                <span class="text-8xl mb-6">💝</span>
+                <h2 class="text-4xl font-bold text-red-600 romantic">Happy Valentine's Day</h2>
+                <p class="mt-4 text-xl font-bold text-gray-800 italic uppercase tracking-wider">Shadmeen Adil</p>
+                <p class="text-gray-600 mt-2">Aap meri rooh ki sathi ho. Love You Forever!</p>
+                <div class="mt-6 animate-bounce text-red-500 text-2xl">❤️❤️❤️</div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="mt-10 opacity-60">
+        <p class="text-sm font-bold text-pink-500">Made for Shadmeen by Adil ❤️</p>
+    </footer>
+
+    <script>
+        function showDay(id) {
+            // Hide all
+            document.querySelectorAll('.day-card').forEach(c => c.classList.remove('active'));
+            // Show selected
+            const activeCard = document.getElementById(id);
+            activeCard.classList.add('active');
+            
+            // Reset No button position safely within its container
+            if(id === 'kiss') {
+                const btn = document.getElementById('no-btn');
+                btn.style.top = '50%';
+                btn.style.right = '0.5rem';
+                btn.style.left = 'auto';
+                btn.style.transform = 'translateY(-50%)';
+            }
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('no-btn');
+            const area = document.getElementById('move-area');
+            
+            // Randomly move ONLY within the dashed box
+            const maxX = area.clientWidth - btn.clientWidth;
+            const maxY = area.clientHeight - btn.clientHeight;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+            btn.style.right = 'auto';
+            btn.style.transform = 'none'; // Clear center alignment
+        }
+
+        function celebrate() {
+            alert("I Love You Shadmeen! ❤️ Kya kiss tha yaar!");
+            for(let i=0; i<40; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+
+        function createHeart() {
+            const container = document.getElementById('heart-container');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+
+        // Keep background romantic
+        setInterval(createHeart, 500);
+    </script>
+</body>
+</html>
